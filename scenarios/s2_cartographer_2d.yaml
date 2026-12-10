@@ -1,0 +1,22 @@
+id: s2
+name: Cartographer 2D 建图
+lua_configs:
+  - rs_helios_16p_2d.lua
+resolutions:
+  - 0.02
+  - 0.05
+  - 0.10
+default_output_dir: data/maps/cartographer
+allowed_output_roots:
+  - data
+minimum_free_bytes: 209715200
+startup_timeout: 35
+settings:
+  use_scout: false
+  resolution: 0.05
+  configuration_basename: rs_helios_16p_2d.lua
+  lidar_z: 0.5
+  lidar_interface: auto
+  lidar_address: 192.168.1.200
+  lidar_host_cidr: 192.168.1.102/24
+  save_on_stop: true

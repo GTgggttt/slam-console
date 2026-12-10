@@ -1,0 +1,9 @@
+id: s0
+name: 硬件点检
+modules: [can, imu, lidar, zed, scout]
+settings:
+  modules: [can]
+  imu_port: /dev/ttyUSB0
+  imu_baudrate: 115200
+  imu_frame: imu_link
+startup_timeout: 20

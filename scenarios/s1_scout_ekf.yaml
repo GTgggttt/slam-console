@@ -1,0 +1,9 @@
+id: s1
+name: Scout Mini + HI12H3 EKF
+modules: [scout, imu, ekf]
+settings:
+  imu_port: /dev/ttyUSB0
+  imu_baudrate: 115200
+  imu_frame: imu_link
+  frequency: 30.0
+startup_timeout: 25

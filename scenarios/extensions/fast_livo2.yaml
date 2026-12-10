@@ -1,0 +1,37 @@
+id: ext_fast_livo2_visual
+project_code: fast_livo2_visual
+name: FAST-LIVO2 视觉融合模式 (LIVO · 实验待标定)
+subtitle: RS-Helios-16P + HI12H3 + ZED 2i（visual_enabled=true 扩展槽位）
+ros_distro: noetic
+package_name: fast_livo
+launch_path: src/FAST-LIVO2/launch/bringup_helios16_hi12h3.launch
+config_paths:
+  - src/FAST-LIVO2/config/helios16_hi12h3_lio.yaml
+  - src/FAST-LIVO2/config/camera_zed2i_rectified.yaml
+  - src/FAST-LIVO2/config/rslidar_helios16.yaml
+binary_paths:
+  - devel/lib/fast_livo/fastlivo_mapping
+required_devices:
+  - lidar_eno1
+  - imu_serial
+  - zed_usb
+optional_devices:
+  - display
+readiness_topics:
+  - /rslidar_points
+  - /imu/data
+  - /zed2i/zed_node/left/image_rect_color
+  - /fast_livo2/odometry
+  - /fast_livo2/cloud_registered
+  - /fast_livo2/rgb_img
+tf_edge: camera_init -> aft_mapped
+expected_artifacts:
+  - Log/pcd/all_raw_points.pcd
+  - Log/pcd/all_downsampled_points.pcd
+  - Log/result/<seq_name>.txt
+evidence_closed: false
+unsupported_reason: "纯 LIO 模式已作为 S7 正式开放；带 ZED 2i 的完整视觉融合（visual_enabled=true）因相机-雷达外参临时、时间同步未验证及退出异常尚未修复，单独标记为实验待标定，暂不开放直跑"
+blocking_gates:
+  - "config/helios16_hi12h3_lio.yaml 中相机-雷达外参 Rcl/Pcl 仍标记为 comparison_only_reconstructed_from_stage1_console_output，需完成刚性安装精标定"
+  - "雷达/IMU/相机仅共用主机接收时钟，尚未完成运动下时间偏移与同步精度实测"
+  - "部署指南记录 ZED 退出后仍存在未定位修复的 std::system_error: Invalid argument"

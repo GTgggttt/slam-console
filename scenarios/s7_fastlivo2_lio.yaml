@@ -1,0 +1,20 @@
+id: s7
+name: FAST-LIVO2 纯 LIO 三维建图
+default_output_dir: data/maps/fast_livo2
+allowed_output_roots:
+  - data
+minimum_free_bytes: 2147483648
+startup_timeout: 45
+settings:
+  imu_port: /dev/ttyUSB0
+  imu_baudrate: 115200
+  lidar_interface: auto
+  lidar_address: 192.168.1.200
+  lidar_host_cidr: 192.168.1.102/24
+  voxel_size: 0.5
+  filter_size_surf: 0.15
+  point_filter_num: 2
+  blind: 0.5
+  filter_size_pcd: 0.15
+  save_pcd: true
+  save_pose: true

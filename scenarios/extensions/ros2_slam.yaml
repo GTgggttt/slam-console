@@ -1,0 +1,22 @@
+id: ext_ros2_slam
+project_code: ros2_slam
+name: ROS 2 SLAM 扩展槽位
+subtitle: ROS 2 Humble / Jazzy 外部项目规范入口
+ros_distro: ros2
+package_name: ros2_slam_bridge
+launch_path: src/ros2_slam/launch/bringup.launch.py
+config_paths: []
+binary_paths: []
+required_devices: []
+optional_devices: []
+readiness_topics:
+  - /odom
+  - /map
+tf_edge: map -> base_link
+expected_artifacts:
+  - run_manifest.json
+evidence_closed: false
+unsupported_reason: "当前车端工作区为 ROS 1 Noetic（catkin_tools），未安装 ROS 2 发行版、DDS 桥接及对应 SLAM 包，暂不支持 ROS 2 项目"
+blocking_gates:
+  - "主机当前仅部署 /opt/ros/noetic 与 catkin_ws ROS 1 工作区，无 ROS 2 运行时环境"
+  - "无已验证的 ROS 2 传感器驱动、TF 与产物归档契约"

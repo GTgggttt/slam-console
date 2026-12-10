@@ -1,0 +1,32 @@
+id: s3
+name: FAST-LIO2 三维建图
+settings:
+  imu_port: /dev/ttyUSB0
+  imu_baudrate: 115200
+  lidar_interface: auto
+  lidar_address: 192.168.1.200
+  lidar_host_cidr: 192.168.1.102/24
+startup_timeout: 45
+minimum_free_bytes: 2147483648
+# Add the exact mounted directory here when external storage is approved.
+allowed_output_roots: [data]
+presets:
+  indoor:
+    label: 室内精细
+    mapping:
+      filter_size_map: 0.15
+      filter_size_surf: 0.20
+      point_filter_num: 2
+      blind: 0.5
+      det_range: 25.0
+  balanced:
+    label: 均衡默认
+    mapping: {}
+  outdoor:
+    label: 户外大场景
+    mapping:
+      filter_size_map: 0.75
+      filter_size_surf: 0.60
+      point_filter_num: 4
+      blind: 0.5
+      det_range: 90.0

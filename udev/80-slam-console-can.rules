@@ -1,0 +1,2 @@
+# Run once when can0 appears, including boot-time enumeration and USB reconnect.
+ACTION=="add", SUBSYSTEM=="net", KERNEL=="can0", ATTR{type}=="280", TAG+="systemd", ENV{SYSTEMD_WANTS}+="slam-console-can.service"

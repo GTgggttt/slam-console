@@ -1,0 +1,12 @@
+id: s5
+name: ZED 2i + ORB-SLAM3
+default_output_dir: data/trajectories/orbslam3
+allowed_output_roots:
+  - data
+minimum_free_bytes: 536870912
+startup_timeout: 40
+settings:
+  mode: stereo_inertial
+  settings_yaml: zed2i_SN30889677_HD_inertial.yaml
+  enable_pangolin: false
+  enable_record_topics: true

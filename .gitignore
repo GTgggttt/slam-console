@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+*.pyc
+
+# Local project coordination and vehicle-specific runtime state
+/PROJECT_CONTROL/
+/runtime/
+/data/
+/logs/
+
+# Local configuration and TLS material
+.env
+.env.*
+*.key
+*.pem
+*.crt
+*.cer
+*.p12
+*.pfx
+
+# Generated run artifacts
+*.log
+*.bag
+*.bag.active
+*.pcd
+*.pbstream
+*.osa

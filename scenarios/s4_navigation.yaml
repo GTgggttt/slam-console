@@ -1,0 +1,20 @@
+id: s4
+name: Scout 自主导航
+default_output_dir: data/logs/navigation
+allowed_output_roots:
+  - data
+minimum_free_bytes: 209715200
+startup_timeout: 35
+settings:
+  map_file: data/maps/occupancy/robot-123-lab/robot-123-lab.yaml
+  initial_pose_x: 0.0
+  initial_pose_y: 0.0
+  initial_pose_a: 0.0
+  lidar_z: 0.5
+  min_height: 0.1
+  max_height: 1.2
+  max_vel_x: 0.2
+  max_vel_theta: 0.4
+  lidar_interface: auto
+  lidar_address: 192.168.1.200
+  lidar_host_cidr: 192.168.1.102/24

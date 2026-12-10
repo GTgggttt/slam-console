@@ -1,0 +1,13 @@
+id: s6
+name: ZED 2i + VINS-Fusion
+default_output_dir: data/trajectories/vins
+allowed_output_roots:
+  - data
+minimum_free_bytes: 536870912
+startup_timeout: 55
+settings:
+  mode: stereo_imu
+  camera_name: zed2i
+  serial_number: 0
+  loop_closure: false
+  startup_timeout: 45

@@ -1,0 +1,16 @@
+[Unit]
+Description=Initialize SLAM console can0 at 500 kbit/s
+BindsTo=sys-subsystem-net-devices-can0.device
+After=sys-subsystem-net-devices-can0.device
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/libexec/slam-console-can0
+RemainAfterExit=yes
+TimeoutStartSec=15
+User=root
+CapabilityBoundingSet=CAP_NET_ADMIN
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
