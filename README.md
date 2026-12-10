@@ -4,6 +4,16 @@
 
 在不侵入 `src/`、`launch/` 与 `scripts/` 既有 ROS 包源码的前提下，控制台提供 **5 个已接通 SLAM 项目（S3 FAST-LIO2、S7 FAST-LIVO2 纯 LIO、S2 Cartographer 2D、S5 ORB-SLAM3、S6 VINS-Fusion）+ 3 个底盘定位/导航/点检模式（S4、S1、S0）+ 可扩展项目能力清单、跨场景通用 Rosbag 录制、外部 ROS 进程身份核验接管、底盘零速安全联锁，以及受信同局域网手机/平板 HTTPS 协同控制**。
 
+## 实机运行截图
+
+### S5 ORB-SLAM3 实时跟踪
+
+![ORB-SLAM3 特征跟踪画面、X–Y 轨迹及相机位姿](docs/screenshots/s5-orbslam3-live.png)
+
+### S5 Rosbag 实时录制
+
+![Rosbag 录制中的 S5 话题组、录制时长和数据量](docs/screenshots/s5-rosbag-recording.png)
+
 ---
 
 ## 1. 启动方式（本机默认回环与手机局域网 HTTPS）
